@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h1 style="text-align:center; font-size:60px">welcome to sign up page</h1>
+<form method="post">
+    {% csrf_token %}
+    User:<input type="text" placeholder="Enter the your name" name="txtname" required> <br>
+    Email:<input type="email" placeholder="Enter the your email" name="txtemail" required><br>
+    Password:<input type="password" placeholder="Enter the your password" name="txtpassword" required><br>
+    Confirm Password:user:<input type="password" placeholder="Enter the your password" name="txtcpassword" required><br>
+ <button type="submit">signup</button>
+    {% for message in messages %}
+    <h5 style="color:red">{{ message }}</h5>
+    {% endfor %}
+</form>
+<p style="text-align:center;"> If Execting User <a href="{% url 'login' %}">login</a></p>
+</body>
+</html>
